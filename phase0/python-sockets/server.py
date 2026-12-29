@@ -14,6 +14,8 @@ def main() -> None:
         client_sock, client_addr = server_sock.accept()
         with client_sock:
             print(f"Accepted connection from {client_addr[0]}:{client_addr[1]}", flush=True)
+            data = client_sock.recv(1024)
+            print(f"Received: {data.decode()}", flush=True)
 
 
 if __name__ == "__main__":
