@@ -14,8 +14,27 @@ def main() -> None:
         client_sock, client_addr = server_sock.accept()
         with client_sock:
             print(f"Accepted connection from {client_addr[0]}:{client_addr[1]}", flush=True)
-            data = client_sock.recv(1024)
-            print(f"Received: {data.decode()}", flush=True)
+            buffer = bytearray()
+
+            while True:
+                data = client_sock.recv(1024)
+
+                if data == b"":
+                    print("Client disconnected", flush=True)
+                    break
+
+                # TODO 1: Append incoming bytes to buffer.
+                buffer.extend(data)
+
+                # TODO 2: While buffer contains a newline:
+                #         Extract one complete message.
+                #         Remove that message and its newline from buffer.
+                #         Decode and print the message.
+                while b"\n" in buffer:
+                    newline_index = buffer.index(b"\n")
+                    message = bytes(buffer[:newline_index])
+                    del buffer[: newline_index + 1]
+                    print(f"Received: {message.decode()}", flush=True)
 
 
 if __name__ == "__main__":
