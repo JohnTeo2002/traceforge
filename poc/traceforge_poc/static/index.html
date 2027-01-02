@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>TRACEFORGE — AI Systems Observability</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="TraceForge home"><span class="brand-mark">T</span><span>TRACE<span class="brand-light">FORGE</span><small>AI SYSTEMS OBSERVABILITY</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>◫</span> Overview</a>
+      <a class="nav-item" href="#host"><span>▦</span> Host telemetry</a>
+      <a class="nav-item" href="#traces"><span>⌁</span> Request traces</a>
+      <div class="sidebar-bottom"><div class="local-pill"><i></i> LOCAL INSTANCE</div><p>TRACEFORGE POC<br><span>v0.1.0 · In-memory demo</span></p></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">SYSTEMS INTELLIGENCE / OVERVIEW</div><h1>Flight Recorder</h1></div><div class="top-actions"><span class="live-indicator"><i></i> LIVE</span><span class="local-label">LOCAL DEVELOPMENT</span></div></header>
+      <section class="intro"><div><div class="eyebrow accent">OBSERVE THE FULL EXECUTION PATH</div><h2>Know what your AI system is<br><em>doing under the hood.</em></h2><p>Correlate host telemetry with request-level traces. Find the layer worth investigating.</p></div><button id="runTrace" class="primary-button"><span>▶</span> Run RAG simulation</button></section>
+
+      <section class="metrics-grid" aria-label="Current system metrics">
+        <article class="metric-card"><div class="metric-top"><span>CPU UTILIZATION</span><b class="metric-icon">CPU</b></div><div class="metric-value" id="cpuValue">—<small>%</small></div><div class="metric-foot"><span id="cpuNote">Waiting for agent</span><span class="metric-dot"></span></div><div class="mini-bar"><i id="cpuBar"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>MEMORY USED</span><b class="metric-icon">RAM</b></div><div class="metric-value" id="memoryValue">—<small>%</small></div><div class="metric-foot"><span id="memoryNote">Waiting for agent</span><span class="metric-dot"></span></div><div class="mini-bar"><i id="memoryBar"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>TCP CONNECTIONS</span><b class="metric-icon">NET</b></div><div class="metric-value" id="connectionsValue">0</div><div class="metric-foot"><span>Active collector connections</span><span class="metric-dot"></span></div><div class="metric-sub" id="ingestAddress">127.0.0.1:9100</div></article>
+        <article class="metric-card"><div class="metric-top"><span>TELEMETRY EVENTS</span><b class="metric-icon">EVT</b></div><div class="metric-value" id="eventsValue">0</div><div class="metric-foot"><span>Accepted by collector</span><span class="metric-dot"></span></div><div class="metric-sub">In-memory retention</div></article>
+      </section>
+
+      <section class="content-grid" id="host">
+        <article class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">HOST / RESOURCE PROFILE</div><h3>Live system telemetry</h3></div><span class="period-tag">RECENT SAMPLES</span></div><div class="chart-legend"><span><i class="legend-cpu"></i> CPU %</span><span><i class="legend-memory"></i> Memory %</span></div><canvas id="metricsChart" height="220" aria-label="CPU and memory telemetry chart"></canvas><div id="chartEmpty" class="chart-empty">Start the telemetry agent to stream host measurements.</div></article>
+        <article class="panel agent-panel"><div class="panel-head"><div><div class="eyebrow">COLLECTORS</div><h3>Connected agents</h3></div><span class="count-tag" id="agentCount">0</span></div><div id="agentsList" class="agents-list"><div class="empty-state">No agents connected.<br>Start the local agent to begin.</div></div><div class="agent-help"><span class="help-mark">i</span><span>Agents send bounded JSON events over newline-delimited TCP.</span></div></article>
+      </section>
+
+      <section class="panel traces-panel" id="traces"><div class="panel-head"><div><div class="eyebrow">APPLICATION / DISTRIBUTED TRACING</div><h3>Recent request traces</h3><p class="panel-subtitle">Generate a local RAG simulation to inspect a request timeline.</p></div><span class="demo-tag">SIMULATED WORKLOAD</span></div><div id="tracesList" class="traces-list"><div class="empty-state">No traces yet. Run the RAG simulation to create your first request timeline.</div></div></section>
+      <footer><span>TRACEFORGE <b>v0.1.0</b></span><span>Local proof of concept · Synthetic RAG workload · No external LLM calls</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
